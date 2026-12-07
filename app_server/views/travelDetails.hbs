@@ -1,0 +1,32 @@
+<div class="box">
+  <div>
+    <div class="body">
+      {{#if message}}
+        <p>{{message}}</p>
+      {{/if}}
+      {{#if trip}}
+        <h1>{{trip.name}}</h1>
+        <p><strong>Code:</strong> {{trip.code}}</p>
+        {{#if trip.length}}
+          <p><strong>Length:</strong> {{trip.length}}</p>
+        {{/if}}
+        {{#if trip.start}}
+          <p><strong>Start Date:</strong> {{trip.start}}</p>
+        {{/if}}
+        {{#if trip.resort}}
+          <p><strong>Resort:</strong> {{trip.resort}}</p>
+        {{/if}}
+        {{#if trip.perPerson}}
+          <p><strong>Per Person:</strong> {{trip.perPerson}}</p>
+        {{/if}}
+        {{#if trip.image}}
+          <p><img src="/images/{{trip.image}}" alt="{{trip.name}}"></p>
+        {{/if}}
+        {{#if trip.description}}
+          <div>{{{trip.description}}}</div>
+        {{/if}}
+      {{/if}}
+      <p><a href="/travel">Back to Travel</a></p>
+    </div>
+  </div>
+</div>

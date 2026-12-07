@@ -29,11 +29,18 @@ app.set('views', path.join(__dirname, 'app_server', 'views'));
 handlebars.registerPartials(__dirname + '/app_server/views/partials');
 
 app.set('view engine', 'hbs');
+app.set('view options', { layout: 'layouts/layout' });
 
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Redirect old static travel.html requests to the dynamic /travel route
+app.get('/travel.html', (req, res) => {
+  res.redirect('/travel');
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(passport.initialize());
 
